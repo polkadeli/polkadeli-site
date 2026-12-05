@@ -10,6 +10,7 @@
 import { getStore } from '@netlify/blobs';
 import { orderItems, cents, TAX_MD } from '../../src/data/orderItems.js';
 import { formatOrder } from '../lib/order-email.mjs';
+import { features } from '../../src/data/features.js';
 
 const byKey = Object.fromEntries(orderItems.map((i) => [i.key, i]));
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -33,6 +34,7 @@ const storeDay = (offsetDays = 0) => {
 
 export default async (req, context) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (features.orderingPaused) return json({ error: 'Ordering is temporarily not available.' }, 503);
   let body;
   try { body = await req.json(); } catch { return json({ error: 'Bad request' }, 400); }
 

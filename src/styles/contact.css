@@ -157,3 +157,50 @@
     display: none;
   }
 }
+
+/* "Ordering is temporarily not available" pop-up (features.orderingPaused): small, also on phones */
+.paused-dialog {
+  width: min(440px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: none;
+  margin: auto;
+  padding: 32px 32px 28px;
+}
+
+.paused-dialog h2 {
+  font-size: 26px;
+  text-wrap: balance;
+}
+
+.paused-dialog .contact-dialog__text {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .paused-dialog {
+    width: calc(100vw - 32px);
+    height: fit-content;
+    max-height: none;
+    margin: auto;
+    padding: 28px 20px 24px;
+  }
+}
+
+/* Order pages while ordering is paused */
+.order-paused {
+  padding: 48px 0 72px;
+  text-align: center;
+}
+
+.order-paused h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 30px;
+  text-wrap: balance;
+}
+
+.order-paused p {
+  margin: 0;
+  color: #5e5e5e;
+}

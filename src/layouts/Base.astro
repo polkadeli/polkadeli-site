@@ -209,6 +209,13 @@ const ogImage = new URL(image, Astro.site).href;
     </form>
   </dialog>
 
+  {features.orderingPaused && <dialog class="contact-dialog paused-dialog" id="paused" aria-labelledby="paused-title">
+    <button type="button" class="contact-dialog__close" aria-label={t.closeContact}>×</button>
+    <h2 id="paused-title">{t.pausedTitle}</h2>
+    <p class="contact-dialog__text">{t.pausedText}</p>
+    <button type="button" class="ct__send paused-dialog__ok">{t.pausedOk}</button>
+  </dialog>}
+
   <dialog class="privacy-dialog" id="privacy" aria-labelledby="privacy-title">
     <div class="privacy-dialog__head">
       <h2 id="privacy-title">{t.privacyPolicy}</h2>
@@ -252,6 +259,21 @@ const ogImage = new URL(image, Astro.site).href;
     contact.addEventListener('click', (e) => { if (e.target === contact) contact.close(); });
     contact.addEventListener('close', () => { if (location.hash === '#contact') history.replaceState(null, '', location.pathname); });
     if (location.hash === '#contact') openContact();
+
+    // Ordering paused (features.orderingPaused): any link to a pick-up order page opens a pop-up instead.
+    const paused = document.getElementById('paused');
+    if (paused) {
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a || !/^(\/pl)?\/order(\/|$)/.test(new URL(a.href, location.href).pathname)) return;
+        e.preventDefault();
+        if (!drawer.hidden) setOpen(false);
+        document.querySelectorAll('.order-menu__btn[aria-expanded="true"]').forEach((b) => b.click());
+        if (!paused.open) paused.showModal();
+      }, true);
+      paused.querySelectorAll('.contact-dialog__close, .paused-dialog__ok').forEach((b) => b.addEventListener('click', () => paused.close()));
+      paused.addEventListener('click', (e) => { if (e.target === paused) paused.close(); });
+    }
 
     // Phone dropdown in the header
     const pBtn = document.querySelector('.phone-menu__btn');
