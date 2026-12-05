@@ -260,12 +260,12 @@ const ogImage = new URL(image, Astro.site).href;
     contact.addEventListener('close', () => { if (location.hash === '#contact') history.replaceState(null, '', location.pathname); });
     if (location.hash === '#contact') openContact();
 
-    // Ordering paused (features.orderingPaused): any link to a pick-up order page opens a pop-up instead.
+    // Ordering paused (features.orderingPaused): any link to the deli order page (not platters) opens a pop-up instead.
     const paused = document.getElementById('paused');
     if (paused) {
       document.addEventListener('click', (e) => {
         const a = e.target.closest('a[href]');
-        if (!a || !/^(\/pl)?\/order(\/|$)/.test(new URL(a.href, location.href).pathname)) return;
+        if (!a || !/^(\/pl)?\/order\/?$/.test(new URL(a.href, location.href).pathname)) return;
         e.preventDefault();
         if (!drawer.hidden) setOpen(false);
         document.querySelectorAll('.order-menu__btn[aria-expanded="true"]').forEach((b) => b.click());

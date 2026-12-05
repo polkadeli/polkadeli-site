@@ -4,9 +4,9 @@
 export const features = {
   onlineOrdering: true, // /order page, "Order for pick-up" buttons and the Pick-up choice under Order now.
   //                       Off: menu pages show "Call to order" with the Silver Spring number instead.
-  orderingPaused: true, // Temporary pause (grill broken, 2026-12-05). True: every pick-up order button opens a
-  //                       "temporarily not available" pop-up, the order pages show the same message and
-  //                       checkout refuses payments. Set to false to take orders again.
+  orderingPaused: true, // Temporary pause (grill broken, 2026-12-05). True: deli pick-up order buttons open a
+  //                       "temporarily not available" pop-up, /order shows the same message and checkout
+  //                       refuses deli orders. Platter ordering stays open (no grill needed). Set to false to take orders again.
   shop: true, //           Shop page and its link in the menu.
   polish: true, //         Polish version (/pl/) and the EN | PL switch.
 };
