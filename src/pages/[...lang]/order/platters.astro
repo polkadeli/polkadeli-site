@@ -14,7 +14,9 @@ const t = ui[lang];
   <div class="mp order-page">
     <div class="mp-title mp-title--photo"><img src="/images/media/platters-table.jpg" alt="" /></div>
     <div class="mp-wrap">
-      <OrderForm type="platters" />
+      {features.orderingPaused
+        ? <div class="order-paused"><h1>{t.pausedTitle}</h1><p>{t.pausedText}</p></div>
+        : <OrderForm type="platters" />}
     </div>
   </div>
 </Base>

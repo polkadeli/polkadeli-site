@@ -39,7 +39,7 @@ export default async (req, context) => {
 
   const lang = body.lang === 'pl' ? 'pl' : 'en';
   const type = body.type === 'platters' ? 'platters' : 'deli';
-  if (features.orderingPaused && type === 'deli') return json({ error: 'Ordering is temporarily not available.' }, 503);
+  if (features.orderingPaused) return json({ error: 'Ordering is temporarily not available.' }, 503);
 
   // Items: check every key, quantity and filling against the menu.
   const lines = [];
