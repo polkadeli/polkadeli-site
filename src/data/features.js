@@ -4,7 +4,7 @@
 export const features = {
   onlineOrdering: true, // /order page, "Order for pick-up" buttons and the Pick-up choice under Order now.
   //                       Off: menu pages show "Call to order" with the Silver Spring number instead.
-  orderingPaused: true, // Temporary pause (grill broken, 2026-12-05). True: all order buttons (deli, platters, Uber Eats) open a
+  orderingPaused: false, // Temporary pause (grill broken, 2026-12-05). True: all order buttons (deli, platters, Uber Eats) open a
   //                       "temporarily not available" pop-up, both order pages show the same message and
   //                       checkout refuses payments. Set to false to take orders again.
   shop: true, //           Shop page and its link in the menu.
